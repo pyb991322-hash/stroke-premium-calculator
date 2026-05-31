@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>脑中风康复险净保费测算器</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f8fb;
+      color: #1f2937;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 22px 32px 22px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb, #38bdf8);
+      color: white;
+      border-radius: 20px;
+      padding: 28px 34px;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .header-title {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .header-subtitle {
+      font-size: 15px;
+      opacity: 0.95;
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    select,
+    input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: white;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .age-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .age-value {
+      min-width: 48px;
+      text-align: center;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 7px 8px;
+    }
+
+    .plan-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan-option {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.18s ease;
+    }
+
+    .plan-option:hover {
+      border-color: #60a5fa;
+      background: #f8fbff;
+    }
+
+    .plan-option.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+    }
+
+    .plan-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .plan-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    .premium-card {
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      border: 1px solid #bfdbfe;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .premium-label {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .premium-value {
+      font-size: 46px;
+      font-weight: 900;
+      color: #1d4ed8;
+      line-height: 1.15;
+    }
+
+    .premium-note {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .tag-wrap {
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: #075985;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+
+    .print-button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+    }
+
+    .print-button:hover {
+      background: #1d4ed8;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      justify-items: center;
+      min-height: 360px;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .slice-label {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #1f2937;
+    }
+
+    .legend {
+      width: 100%;
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .legend-right {
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .profile-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2563eb;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .profile-text,
+    .advice-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #334155;
+    }
+
+    .advice-box {
+      background: #f8fafc;
+      border-left: 5px solid #2563eb;
+      padding: 16px 18px;
+      border-radius: 12px;
+    }
+
+    .notice {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #64748b;
+      background: white;
+      border-radius: 14px;
+      padding: 14px 18px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .premium-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+
+      .print-button {
+        display: none;
+      }
+
+      .card,
+      .header {
+        box-shadow: none;
+      }
+
+      .notice {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="header-title">脑中风康复险净保费测算器</div>
+      <div class="header-subtitle">
+        输入被保险人信息与保障方案，查看年净保费、责任构成和保障建议。
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="card">
+        <div class="card-title">测算条件</div>
+
+        <div class="form-group">
+          <label class="form-label" for="sexSelect">被保险人性别</label>
+          <select id="sexSelect"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ageRange">被保险人年龄</label>
+          <div class="age-row">
+            <input id="ageRange" type="range" min="30" max="79" step="1" />
+            <div id="ageValue" class="age-value"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">保障方案</label>
+          <div id="planOptions" class="plan-options"></div>
+        </div>
+
+        <div id="planBrief" class="profile-text"></div>
+      </aside>
+
+      <main>
+        <section class="card premium-card">
+          <div>
+            <div class="premium-label">预计年净保费</div>
+            <div id="premiumValue" class="premium-value">--</div>
+            <div class="premium-note">单位：元/人/年；口径：净责任成本</div>
+            <div id="tagWrap" class="tag-wrap"></div>
+            <div id="deltaText" class="premium-note"></div>
+          </div>
+          <div>
+            <button class="print-button" onclick="window.print()">保存当前页面</button>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="card">
+            <div class="card-title">责任构成</div>
+            <div class="chart-wrap">
+              <svg id="pieSvg" viewBox="0 0 520 360" role="img" aria-label="责任构成饼图"></svg>
+              <div id="legend" class="legend"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">人群画像</div>
+            <div id="profileCard"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">购买建议</div>
+          <div class="advice-box">
+            <div id="adviceText" class="advice-text"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="notice">
+      <b>测算说明：</b>
+      本页面展示的是模型测算的净责任成本，未包含费用附加、利润附加、佣金、资本成本和风险边际；
+      标准康复版对应康复责任最多给付 10 年；
+      长期康复版对应年度复评、恢复停赔、不设 10 年上限，并按中等恢复停赔情景测算；
+      测算结果仅用于产品方案比较和保障理解，实际投保价格、承保结论和责任范围以保险公司最终条款和核保规则为准。
+    </div>
+  </div>
+
+  <script>
+    const premiumData = [{"sex":"F","sex_cn":"女性","age":30,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":3.2,"death_cost":0.21,"rehab_cost":0.55,"net_premium":3.96,"treatment_share":0.808081,"death_share":0.05303,"rehab_share":0.138889},{"sex":"F","sex_cn":"女性","age":30,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":3.2,"death_cost":0.21,"rehab_cost":0.88,"net_premium":4.29,"treatment_share":0.745921,"death_share":0.048951,"rehab_share":0.205128},{"sex":"F","sex_cn":"女性","age":31,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":3.65,"death_cost":0.24,"rehab_cost":0.71,"net_premium":4.6,"treatment_share":0.793478,"death_share":0.052174,"rehab_share":0.154348},{"sex":"F","sex_cn":"女性","age":31,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":3.65,"death_cost":0.24,"rehab_cost":1.14,"net_premium":5.03,"treatment_share":0.725646,"death_share":0.047714,"rehab_share":0.22664},{"sex":"F","sex_cn":"女性","age":32,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":4.17,"death_cost":0.28,"rehab_cost":0.91,"net_premium":5.36,"treatment_share":0.777985,"death_share":0.052239,"rehab_share":0.169776},{"sex":"F","sex_cn":"女性","age":32,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":4.17,"death_cost":0.28,"rehab_cost":1.45,"net_premium":5.9,"treatment_share":0.70678,"death_share":0.047458,"rehab_share":0.245763},{"sex":"F","sex_cn":"女性","age":33,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":4.77,"death_cost":0.33,"rehab_cost":1.16,"net_premium":6.26,"treatment_share":0.761981,"death_share":0.052716,"rehab_share":0.185304},{"sex":"F","sex_cn":"女性","age":33,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":4.77,"death_cost":0.33,"rehab_cost":1.85,"net_premium":6.95,"treatment_share":0.686331,"death_share":0.047482,"rehab_share":0.266187},{"sex":"F","sex_cn":"女性","age":34,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":5.49,"death_cost":0.38,"rehab_cost":1.47,"net_premium":7.34,"treatment_share":0.747956,"death_share":0.051771,"rehab_share":0.200272},{"sex":"F","sex_cn":"女性","age":34,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":5.49,"death_cost":0.38,"rehab_cost":2.35,"net_premium":8.22,"treatment_share":0.667883,"death_share":0.046229,"rehab_share":0.285888},{"sex":"F","sex_cn":"女性","age":35,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":6.34,"death_cost":0.44,"rehab_cost":1.84,"net_premium":8.62,"treatment_share":0.735499,"death_share":0.051044,"rehab_share":0.213457},{"sex":"F","sex_cn":"女性","age":35,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":6.34,"death_cost":0.44,"rehab_cost":2.93,"net_premium":9.71,"treatment_share":0.652935,"death_share":0.045314,"rehab_share":0.301751},{"sex":"F","sex_cn":"女性","age":36,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":7.36,"death_cost":0.5,"rehab_cost":2.28,"net_premium":10.14,"treatment_share":0.725838,"death_share":0.04931,"rehab_share":0.224852},{"sex":"F","sex_cn":"女性","age":36,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":7.36,"death_cost":0.5,"rehab_cost":3.63,"net_premium":11.49,"treatment_share":0.640557,"death_share":0.043516,"rehab_share":0.315927},{"sex":"F","sex_cn":"女性","age":37,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":8.59,"death_cost":0.58,"rehab_cost":2.82,"net_premium":11.99,"treatment_share":0.71643,"death_share":0.048374,"rehab_share":0.235196},{"sex":"F","sex_cn":"女性","age":37,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":8.59,"death_cost":0.58,"rehab_cost":4.48,"net_premium":13.65,"treatment_share":0.629304,"death_share":0.042491,"rehab_share":0.328205},{"sex":"F","sex_cn":"女性","age":38,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":10.05,"death_cost":0.66,"rehab_cost":3.46,"net_premium":14.17,"treatment_share":0.709245,"death_share":0.046577,"rehab_share":0.244178},{"sex":"F","sex_cn":"女性","age":38,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":10.05,"death_cost":0.66,"rehab_cost":5.49,"net_premium":16.2,"treatment_share":0.62037,"death_share":0.040741,"rehab_share":0.338889},{"sex":"F","sex_cn":"女性","age":39,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":11.76,"death_cost":0.76,"rehab_cost":4.22,"net_premium":16.74,"treatment_share":0.702509,"death_share":0.0454,"rehab_share":0.252091},{"sex":"F","sex_cn":"女性","age":39,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":11.76,"death_cost":0.76,"rehab_cost":6.67,"net_premium":19.19,"treatment_share":0.612819,"death_share":0.039604,"rehab_share":0.347577},{"sex":"F","sex_cn":"女性","age":40,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":13.77,"death_cost":0.88,"rehab_cost":5.14,"net_premium":19.79,"treatment_share":0.695806,"death_share":0.044467,"rehab_share":0.259727},{"sex":"F","sex_cn":"女性","age":40,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":13.77,"death_cost":0.88,"rehab_cost":8.1,"net_premium":22.75,"treatment_share":0.605275,"death_share":0.038681,"rehab_share":0.356044},{"sex":"F","sex_cn":"女性","age":41,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":16.09,"death_cost":1.02,"rehab_cost":6.25,"net_premium":23.36,"treatment_share":0.688784,"death_share":0.043664,"rehab_share":0.267551},{"sex":"F","sex_cn":"女性","age":41,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":16.09,"death_cost":1.02,"rehab_cost":9.82,"net_premium":26.93,"treatment_share":0.597475,"death_share":0.037876,"rehab_share":0.364649},{"sex":"F","sex_cn":"女性","age":42,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":18.78,"death_cost":1.18,"rehab_cost":7.61,"net_premium":27.57,"treatment_share":0.681175,"death_share":0.0428,"rehab_share":0.276025},{"sex":"F","sex_cn":"女性","age":42,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":18.78,"death_cost":1.18,"rehab_cost":11.9,"net_premium":31.86,"treatment_share":0.589454,"death_share":0.037037,"rehab_share":0.373509},{"sex":"F","sex_cn":"女性","age":43,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":21.87,"death_cost":1.38,"rehab_cost":9.28,"net_premium":32.53,"treatment_share":0.672302,"death_share":0.042422,"rehab_share":0.285275},{"sex":"F","sex_cn":"女性","age":43,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":21.87,"death_cost":1.38,"rehab_cost":14.45,"net_premium":37.7,"treatment_share":0.580106,"death_share":0.036605,"rehab_share":0.383289},{"sex":"F","sex_cn":"女性","age":44,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":25.44,"death_cost":1.62,"rehab_cost":11.33,"net_premium":38.39,"treatment_share":0.662673,"death_share":0.042198,"rehab_share":0.295129},{"sex":"F","sex_cn":"女性","age":44,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":25.44,"death_cost":1.62,"rehab_cost":17.55,"net_premium":44.61,"treatment_share":0.570276,"death_share":0.036315,"rehab_share":0.39341},{"sex":"F","sex_cn":"女性","age":45,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":29.58,"death_cost":1.9,"rehab_cost":13.81,"net_premium":45.29,"treatment_share":0.653124,"death_share":0.041952,"rehab_share":0.304924},{"sex":"F","sex_cn":"女性","age":45,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":29.58,"death_cost":1.9,"rehab_cost":21.26,"net_premium":52.74,"treatment_share":0.560865,"death_share":0.036026,"rehab_share":0.40311},{"sex":"F","sex_cn":"女性","age":46,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":34.38,"death_cost":2.23,"rehab_cost":16.78,"net_premium":53.39,"treatment_share":0.643941,"death_share":0.041768,"rehab_share":0.314291},{"sex":"F","sex_cn":"女性","age":46,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":34.38,"death_cost":2.23,"rehab_cost":25.68,"net_premium":62.29,"treatment_share":0.551934,"death_share":0.0358,"rehab_share":0.412265},{"sex":"F","sex_cn":"女性","age":47,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":39.89,"death_cost":2.61,"rehab_cost":20.26,"net_premium":62.76,"treatment_share":0.635596,"death_share":0.041587,"rehab_share":0.322817},{"sex":"F","sex_cn":"女性","age":47,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":39.89,"death_cost":2.61,"rehab_cost":30.79,"net_premium":73.29,"treatment_share":0.544276,"death_share":0.035612,"rehab_share":0.420112},{"sex":"F","sex_cn":"女性","age":48,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":46.12,"death_cost":3.05,"rehab_cost":24.24,"net_premium":73.41,"treatment_share":0.628252,"death_share":0.041547,"rehab_share":0.3302},{"sex":"F","sex_cn":"女性","age":48,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":46.12,"death_cost":3.05,"rehab_cost":36.57,"net_premium":85.74,"treatment_share":0.537905,"death_share":0.035573,"rehab_share":0.426522},{"sex":"F","sex_cn":"女性","age":49,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":53.02,"death_cost":3.53,"rehab_cost":28.64,"net_premium":85.19,"treatment_share":0.622374,"death_share":0.041437,"rehab_share":0.33619},{"sex":"F","sex_cn":"女性","age":49,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":53.02,"death_cost":3.53,"rehab_cost":42.88,"net_premium":99.43,"treatment_share":0.533239,"death_share":0.035502,"rehab_share":0.431258},{"sex":"F","sex_cn":"女性","age":50,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":60.41,"death_cost":4.05,"rehab_cost":33.35,"net_premium":97.81,"treatment_share":0.617626,"death_share":0.041407,"rehab_share":0.340967},{"sex":"F","sex_cn":"女性","age":50,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":60.41,"death_cost":4.05,"rehab_cost":49.51,"net_premium":113.97,"treatment_share":0.530052,"death_share":0.035536,"rehab_share":0.434413},{"sex":"F","sex_cn":"女性","age":51,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":68.01,"death_cost":4.6,"rehab_cost":38.23,"net_premium":110.84,"treatment_share":0.613587,"death_share":0.041501,"rehab_share":0.344912},{"sex":"F","sex_cn":"女性","age":51,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":68.01,"death_cost":4.6,"rehab_cost":56.26,"net_premium":128.87,"treatment_share":0.527741,"death_share":0.035695,"rehab_share":0.436564},{"sex":"F","sex_cn":"女性","age":52,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":75.55,"death_cost":5.18,"rehab_cost":43.14,"net_premium":123.87,"treatment_share":0.609914,"death_share":0.041818,"rehab_share":0.348268},{"sex":"F","sex_cn":"女性","age":52,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":75.55,"death_cost":5.18,"rehab_cost":62.9,"net_premium":143.63,"treatment_share":0.526004,"death_share":0.036065,"rehab_share":0.437931},{"sex":"F","sex_cn":"女性","age":53,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":82.75,"death_cost":5.79,"rehab_cost":47.94,"net_premium":136.48,"treatment_share":0.606316,"death_share":0.042424,"rehab_share":0.35126},{"sex":"F","sex_cn":"女性","age":53,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":82.75,"death_cost":5.79,"rehab_cost":69.23,"net_premium":157.77,"treatment_share":0.524498,"death_share":0.036699,"rehab_share":0.438803},{"sex":"F","sex_cn":"女性","age":54,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":89.48,"death_cost":6.41,"rehab_cost":52.57,"net_premium":148.46,"treatment_share":0.602721,"death_share":0.043177,"rehab_share":0.354102},{"sex":"F","sex_cn":"女性","age":54,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":89.48,"death_cost":6.41,"rehab_cost":75.15,"net_premium":171.04,"treatment_share":0.523152,"death_share":0.037477,"rehab_share":0.439371},{"sex":"F","sex_cn":"女性","age":55,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":95.76,"death_cost":7.07,"rehab_cost":57.03,"net_premium":159.86,"treatment_share":0.599024,"death_share":0.044226,"rehab_share":0.35675},{"sex":"F","sex_cn":"女性","age":55,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":95.76,"death_cost":7.07,"rehab_cost":80.67,"net_premium":183.5,"treatment_share":0.521853,"death_share":0.038529,"rehab_share":0.439619},{"sex":"F","sex_cn":"女性","age":56,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":101.76,"death_cost":7.79,"rehab_cost":61.38,"net_premium":170.93,"treatment_share":0.595331,"death_share":0.045574,"rehab_share":0.359094},{"sex":"F","sex_cn":"女性","age":56,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":101.76,"death_cost":7.79,"rehab_cost":85.89,"net_premium":195.44,"treatment_share":0.520671,"death_share":0.039859,"rehab_share":0.43947},{"sex":"F","sex_cn":"女性","age":57,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":107.71,"death_cost":8.58,"rehab_cost":65.68,"net_premium":181.97,"treatment_share":0.591911,"death_share":0.047151,"rehab_share":0.360939},{"sex":"F","sex_cn":"女性","age":57,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":107.71,"death_cost":8.58,"rehab_cost":90.89,"net_premium":207.18,"treatment_share":0.519886,"death_share":0.041413,"rehab_share":0.438701},{"sex":"F","sex_cn":"女性","age":58,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":113.86,"death_cost":9.47,"rehab_cost":70.04,"net_premium":193.37,"treatment_share":0.588819,"death_share":0.048973,"rehab_share":0.362207},{"sex":"F","sex_cn":"女性","age":58,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":113.86,"death_cost":9.47,"rehab_cost":95.83,"net_premium":219.16,"treatment_share":0.519529,"death_share":0.04321,"rehab_share":0.43726},{"sex":"F","sex_cn":"女性","age":59,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":120.36,"death_cost":10.5,"rehab_cost":74.52,"net_premium":205.38,"treatment_share":0.586036,"death_share":0.051125,"rehab_share":0.36284},{"sex":"F","sex_cn":"女性","age":59,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":120.36,"death_cost":10.5,"rehab_cost":100.77,"net_premium":231.63,"treatment_share":0.519622,"death_share":0.045331,"rehab_share":0.435047},{"sex":"F","sex_cn":"女性","age":60,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":127.22,"death_cost":11.71,"rehab_cost":79.12,"net_premium":218.05,"treatment_share":0.583444,"death_share":0.053703,"rehab_share":0.362853},{"sex":"F","sex_cn":"女性","age":60,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":127.22,"death_cost":11.71,"rehab_cost":105.74,"net_premium":244.67,"treatment_share":0.519966,"death_share":0.04786,"rehab_share":0.432174},{"sex":"F","sex_cn":"女性","age":61,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":134.33,"death_cost":13.14,"rehab_cost":83.76,"net_premium":231.23,"treatment_share":0.580937,"death_share":0.056827,"rehab_share":0.362237},{"sex":"F","sex_cn":"女性","age":61,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":134.33,"death_cost":13.14,"rehab_cost":110.58,"net_premium":258.05,"treatment_share":0.520558,"death_share":0.05092,"rehab_share":0.428522},{"sex":"F","sex_cn":"女性","age":62,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":141.44,"death_cost":14.83,"rehab_cost":88.29,"net_premium":244.56,"treatment_share":0.578345,"death_share":0.06064,"rehab_share":0.361016},{"sex":"F","sex_cn":"女性","age":62,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":141.44,"death_cost":14.83,"rehab_cost":115.13,"net_premium":271.4,"treatment_share":0.52115,"death_share":0.054643,"rehab_share":0.424208},{"sex":"F","sex_cn":"女性","age":63,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":148.32,"death_cost":16.81,"rehab_cost":92.48,"net_premium":257.61,"treatment_share":0.575754,"death_share":0.065254,"rehab_share":0.358992},{"sex":"F","sex_cn":"女性","age":63,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":148.32,"death_cost":16.81,"rehab_cost":119.11,"net_premium":284.24,"treatment_share":0.521813,"death_share":0.05914,"rehab_share":0.419047},{"sex":"F","sex_cn":"女性","age":64,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":154.8,"death_cost":19.14,"rehab_cost":96.06,"net_premium":270,"treatment_share":0.573333,"death_share":0.070889,"rehab_share":0.355778},{"sex":"F","sex_cn":"女性","age":64,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":154.8,"death_cost":19.14,"rehab_cost":122.2,"net_premium":296.14,"treatment_share":0.522726,"death_share":0.064632,"rehab_share":0.412643},{"sex":"F","sex_cn":"女性","age":65,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":161.28,"death_cost":21.85,"rehab_cost":98.78,"net_premium":281.91,"treatment_share":0.572097,"death_share":0.077507,"rehab_share":0.350396},{"sex":"F","sex_cn":"女性","age":65,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":161.28,"death_cost":21.85,"rehab_cost":124.11,"net_premium":307.24,"treatment_share":0.524932,"death_share":0.071117,"rehab_share":0.403951},{"sex":"F","sex_cn":"女性","age":66,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":167.63,"death_cost":24.99,"rehab_cost":100.42,"net_premium":293.04,"treatment_share":0.572038,"death_share":0.085278,"rehab_share":0.342684},{"sex":"F","sex_cn":"女性","age":66,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":167.63,"death_cost":24.99,"rehab_cost":124.62,"net_premium":317.24,"treatment_share":0.528401,"death_share":0.078773,"rehab_share":0.392826},{"sex":"F","sex_cn":"女性","age":67,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":174,"death_cost":28.61,"rehab_cost":100.91,"net_premium":303.52,"treatment_share":0.573274,"death_share":0.094261,"rehab_share":0.332466},{"sex":"F","sex_cn":"女性","age":67,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":174,"death_cost":28.61,"rehab_cost":123.69,"net_premium":326.3,"treatment_share":0.533252,"death_share":0.08768,"rehab_share":0.379068},{"sex":"F","sex_cn":"女性","age":68,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":180.6,"death_cost":32.78,"rehab_cost":100.3,"net_premium":313.68,"treatment_share":0.575746,"death_share":0.104501,"rehab_share":0.319753},{"sex":"F","sex_cn":"女性","age":68,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":180.6,"death_cost":32.78,"rehab_cost":121.45,"net_premium":334.83,"treatment_share":0.539378,"death_share":0.0979,"rehab_share":0.362721},{"sex":"F","sex_cn":"女性","age":69,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":187.64,"death_cost":37.62,"rehab_cost":98.78,"net_premium":324.04,"treatment_share":0.579064,"death_share":0.116097,"rehab_share":0.304839},{"sex":"F","sex_cn":"女性","age":69,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":187.64,"death_cost":37.62,"rehab_cost":118.17,"net_premium":343.43,"treatment_share":0.54637,"death_share":0.109542,"rehab_share":0.344088},{"sex":"F","sex_cn":"女性","age":70,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":195.39,"death_cost":43.25,"rehab_cost":96.65,"net_premium":335.29,"treatment_share":0.582749,"death_share":0.128993,"rehab_share":0.288258},{"sex":"F","sex_cn":"女性","age":70,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":195.39,"death_cost":43.25,"rehab_cost":114.24,"net_premium":352.88,"treatment_share":0.553701,"death_share":0.122563,"rehab_share":0.323736},{"sex":"F","sex_cn":"女性","age":71,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":204.1,"death_cost":49.89,"rehab_cost":94.22,"net_premium":348.21,"treatment_share":0.586141,"death_share":0.143276,"rehab_share":0.270584},{"sex":"F","sex_cn":"女性","age":71,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":204.1,"death_cost":49.89,"rehab_cost":110.05,"net_premium":364.04,"treatment_share":0.560653,"death_share":0.137045,"rehab_share":0.302302},{"sex":"F","sex_cn":"女性","age":72,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":213.99,"death_cost":57.78,"rehab_cost":91.8,"net_premium":363.57,"treatment_share":0.58858,"death_share":0.158924,"rehab_share":0.252496},{"sex":"F","sex_cn":"女性","age":72,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":213.99,"death_cost":57.78,"rehab_cost":105.98,"net_premium":377.75,"treatment_share":0.566486,"death_share":0.152958,"rehab_share":0.280556},{"sex":"F","sex_cn":"女性","age":73,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":225.26,"death_cost":67.26,"rehab_cost":89.64,"net_premium":382.16,"treatment_share":0.589439,"death_share":0.176,"rehab_share":0.234561},{"sex":"F","sex_cn":"女性","age":73,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":225.26,"death_cost":67.26,"rehab_cost":102.3,"net_premium":394.82,"treatment_share":0.570538,"death_share":0.170356,"rehab_share":0.259105},{"sex":"F","sex_cn":"女性","age":74,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":238,"death_cost":78.73,"rehab_cost":87.88,"net_premium":404.61,"treatment_share":0.588221,"death_share":0.194582,"rehab_share":0.217197},{"sex":"F","sex_cn":"女性","age":74,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":238,"death_cost":78.73,"rehab_cost":99.16,"net_premium":415.89,"treatment_share":0.572267,"death_share":0.189305,"rehab_share":0.238428},{"sex":"F","sex_cn":"女性","age":75,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":252.2,"death_cost":92.62,"rehab_cost":86.55,"net_premium":431.37,"treatment_share":0.584649,"death_share":0.214711,"rehab_share":0.20064},{"sex":"F","sex_cn":"女性","age":75,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":252.2,"death_cost":92.62,"rehab_cost":96.58,"net_premium":441.4,"treatment_share":0.571364,"death_share":0.209832,"rehab_share":0.218804},{"sex":"F","sex_cn":"女性","age":76,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":267.62,"death_cost":109.4,"rehab_cost":85.57,"net_premium":462.59,"treatment_share":0.578525,"death_share":0.236495,"rehab_share":0.18498},{"sex":"F","sex_cn":"女性","age":76,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":267.62,"death_cost":109.4,"rehab_cost":94.45,"net_premium":471.47,"treatment_share":0.567629,"death_share":0.23204,"rehab_share":0.200331},{"sex":"F","sex_cn":"女性","age":77,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":283.84,"death_cost":129.51,"rehab_cost":84.81,"net_premium":498.16,"treatment_share":0.569777,"death_share":0.259977,"rehab_share":0.170247},{"sex":"F","sex_cn":"女性","age":77,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":283.84,"death_cost":129.51,"rehab_cost":92.61,"net_premium":505.96,"treatment_share":0.560993,"death_share":0.255969,"rehab_share":0.183038},{"sex":"F","sex_cn":"女性","age":78,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":300.81,"death_cost":153.33,"rehab_cost":84.04,"net_premium":538.18,"treatment_share":0.558939,"death_share":0.284905,"rehab_share":0.156156},{"sex":"F","sex_cn":"女性","age":78,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":300.81,"death_cost":153.33,"rehab_cost":90.8,"net_premium":544.94,"treatment_share":0.552006,"death_share":0.28137,"rehab_share":0.166624},{"sex":"F","sex_cn":"女性","age":79,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":318.5,"death_cost":181.2,"rehab_cost":83.08,"net_premium":582.78,"treatment_share":0.546518,"death_share":0.310924,"rehab_share":0.142558},{"sex":"F","sex_cn":"女性","age":79,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":318.5,"death_cost":181.2,"rehab_cost":88.84,"net_premium":588.54,"treatment_share":0.54117,"death_share":0.307881,"rehab_share":0.15095},{"sex":"M","sex_cn":"男性","age":30,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":5.79,"death_cost":1.02,"rehab_cost":4.55,"net_premium":11.36,"treatment_share":0.509683,"death_share":0.089789,"rehab_share":0.400528},{"sex":"M","sex_cn":"男性","age":30,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":5.79,"death_cost":1.02,"rehab_cost":7.43,"net_premium":14.24,"treatment_share":0.406601,"death_share":0.071629,"rehab_share":0.52177},{"sex":"M","sex_cn":"男性","age":31,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":6.75,"death_cost":1.2,"rehab_cost":5.4,"net_premium":13.35,"treatment_share":0.505618,"death_share":0.089888,"rehab_share":0.404494},{"sex":"M","sex_cn":"男性","age":31,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":6.75,"death_cost":1.2,"rehab_cost":8.79,"net_premium":16.74,"treatment_share":0.403226,"death_share":0.071685,"rehab_share":0.52509},{"sex":"M","sex_cn":"男性","age":32,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":7.87,"death_cost":1.42,"rehab_cost":6.4,"net_premium":15.69,"treatment_share":0.501593,"death_share":0.090504,"rehab_share":0.407903},{"sex":"M","sex_cn":"男性","age":32,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":7.87,"death_cost":1.42,"rehab_cost":10.37,"net_premium":19.66,"treatment_share":0.400305,"death_share":0.072228,"rehab_share":0.527467},{"sex":"M","sex_cn":"男性","age":33,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":9.16,"death_cost":1.68,"rehab_cost":7.58,"net_premium":18.42,"treatment_share":0.497286,"death_share":0.091205,"rehab_share":0.411509},{"sex":"M","sex_cn":"男性","age":33,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":9.16,"death_cost":1.68,"rehab_cost":12.23,"net_premium":23.07,"treatment_share":0.397052,"death_share":0.072822,"rehab_share":0.530126},{"sex":"M","sex_cn":"男性","age":34,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":10.63,"death_cost":1.98,"rehab_cost":8.97,"net_premium":21.58,"treatment_share":0.492586,"death_share":0.091752,"rehab_share":0.415663},{"sex":"M","sex_cn":"男性","age":34,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":10.63,"death_cost":1.98,"rehab_cost":14.41,"net_premium":27.02,"treatment_share":0.393412,"death_share":0.073279,"rehab_share":0.533309},{"sex":"M","sex_cn":"男性","age":35,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":12.28,"death_cost":2.33,"rehab_cost":10.6,"net_premium":25.21,"treatment_share":0.487108,"death_share":0.092424,"rehab_share":0.420468},{"sex":"M","sex_cn":"男性","age":35,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":12.28,"death_cost":2.33,"rehab_cost":16.94,"net_premium":31.55,"treatment_share":0.389223,"death_share":0.073851,"rehab_share":0.536926},{"sex":"M","sex_cn":"男性","age":36,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":14.12,"death_cost":2.72,"rehab_cost":12.51,"net_premium":29.35,"treatment_share":0.48109,"death_share":0.092675,"rehab_share":0.426235},{"sex":"M","sex_cn":"男性","age":36,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":14.12,"death_cost":2.72,"rehab_cost":19.87,"net_premium":36.71,"treatment_share":0.384636,"death_share":0.074094,"rehab_share":0.541269},{"sex":"M","sex_cn":"男性","age":37,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":16.13,"death_cost":3.17,"rehab_cost":14.74,"net_premium":34.04,"treatment_share":0.473854,"death_share":0.093126,"rehab_share":0.43302},{"sex":"M","sex_cn":"男性","age":37,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":16.13,"death_cost":3.17,"rehab_cost":23.27,"net_premium":42.57,"treatment_share":0.378905,"death_share":0.074466,"rehab_share":0.546629},{"sex":"M","sex_cn":"男性","age":38,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":18.3,"death_cost":3.68,"rehab_cost":17.33,"net_premium":39.31,"treatment_share":0.46553,"death_share":0.093615,"rehab_share":0.440855},{"sex":"M","sex_cn":"男性","age":38,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":18.3,"death_cost":3.68,"rehab_cost":27.18,"net_premium":49.16,"treatment_share":0.372254,"death_share":0.074858,"rehab_share":0.552889},{"sex":"M","sex_cn":"男性","age":39,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":20.65,"death_cost":4.25,"rehab_cost":20.33,"net_premium":45.23,"treatment_share":0.456555,"death_share":0.093964,"rehab_share":0.44948},{"sex":"M","sex_cn":"男性","age":39,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":20.65,"death_cost":4.25,"rehab_cost":31.65,"net_premium":56.55,"treatment_share":0.365164,"death_share":0.075155,"rehab_share":0.559682},{"sex":"M","sex_cn":"男性","age":40,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":23.18,"death_cost":4.89,"rehab_cost":23.8,"net_premium":51.87,"treatment_share":0.446886,"death_share":0.094274,"rehab_share":0.458839},{"sex":"M","sex_cn":"男性","age":40,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":23.18,"death_cost":4.89,"rehab_cost":36.77,"net_premium":64.84,"treatment_share":0.357495,"death_share":0.075416,"rehab_share":0.567088},{"sex":"M","sex_cn":"男性","age":41,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":25.95,"death_cost":5.59,"rehab_cost":27.79,"net_premium":59.33,"treatment_share":0.437384,"death_share":0.094219,"rehab_share":0.468397},{"sex":"M","sex_cn":"男性","age":41,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":25.95,"death_cost":5.59,"rehab_cost":42.59,"net_premium":74.13,"treatment_share":0.350061,"death_share":0.075408,"rehab_share":0.574531},{"sex":"M","sex_cn":"男性","age":42,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":29,"death_cost":6.36,"rehab_cost":32.38,"net_premium":67.74,"treatment_share":0.428107,"death_share":0.093888,"rehab_share":0.478004},{"sex":"M","sex_cn":"男性","age":42,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":29,"death_cost":6.36,"rehab_cost":49.19,"net_premium":84.55,"treatment_share":0.342992,"death_share":0.075222,"rehab_share":0.581786},{"sex":"M","sex_cn":"男性","age":43,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":32.42,"death_cost":7.22,"rehab_cost":37.62,"net_premium":77.26,"treatment_share":0.419622,"death_share":0.093451,"rehab_share":0.486927},{"sex":"M","sex_cn":"男性","age":43,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":32.42,"death_cost":7.22,"rehab_cost":56.64,"net_premium":96.28,"treatment_share":0.336726,"death_share":0.07499,"rehab_share":0.588284},{"sex":"M","sex_cn":"男性","age":44,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":36.29,"death_cost":8.15,"rehab_cost":43.58,"net_premium":88.02,"treatment_share":0.412293,"death_share":0.092593,"rehab_share":0.495115},{"sex":"M","sex_cn":"男性","age":44,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":36.29,"death_cost":8.15,"rehab_cost":64.99,"net_premium":109.43,"treatment_share":0.331628,"death_share":0.074477,"rehab_share":0.593896},{"sex":"M","sex_cn":"男性","age":45,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":40.69,"death_cost":9.18,"rehab_cost":50.32,"net_premium":100.19,"treatment_share":0.406128,"death_share":0.091626,"rehab_share":0.502246},{"sex":"M","sex_cn":"男性","age":45,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":40.69,"death_cost":9.18,"rehab_cost":74.3,"net_premium":124.17,"treatment_share":0.327696,"death_share":0.073931,"rehab_share":0.598373},{"sex":"M","sex_cn":"男性","age":46,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":45.65,"death_cost":10.3,"rehab_cost":57.86,"net_premium":113.81,"treatment_share":0.401107,"death_share":0.090502,"rehab_share":0.508391},{"sex":"M","sex_cn":"男性","age":46,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":45.65,"death_cost":10.3,"rehab_cost":84.55,"net_premium":140.5,"treatment_share":0.324911,"death_share":0.07331,"rehab_share":0.601779},{"sex":"M","sex_cn":"男性","age":47,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":51.19,"death_cost":11.52,"rehab_cost":66.22,"net_premium":128.93,"treatment_share":0.397037,"death_share":0.089351,"rehab_share":0.513612},{"sex":"M","sex_cn":"男性","age":47,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":51.19,"death_cost":11.52,"rehab_cost":95.73,"net_premium":158.44,"treatment_share":0.323088,"death_share":0.072709,"rehab_share":0.604203},{"sex":"M","sex_cn":"男性","age":48,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":57.29,"death_cost":12.84,"rehab_cost":75.39,"net_premium":145.52,"treatment_share":0.393692,"death_share":0.088235,"rehab_share":0.518073},{"sex":"M","sex_cn":"男性","age":48,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":57.29,"death_cost":12.84,"rehab_cost":107.77,"net_premium":177.9,"treatment_share":0.322035,"death_share":0.072175,"rehab_share":0.60579},{"sex":"M","sex_cn":"男性","age":49,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":63.86,"death_cost":14.26,"rehab_cost":85.32,"net_premium":163.44,"treatment_share":0.390724,"death_share":0.087249,"rehab_share":0.522026},{"sex":"M","sex_cn":"男性","age":49,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":63.86,"death_cost":14.26,"rehab_cost":120.57,"net_premium":198.69,"treatment_share":0.321405,"death_share":0.07177,"rehab_share":0.606825},{"sex":"M","sex_cn":"男性","age":50,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":70.82,"death_cost":15.77,"rehab_cost":95.92,"net_premium":182.51,"treatment_share":0.388034,"death_share":0.086406,"rehab_share":0.52556},{"sex":"M","sex_cn":"男性","age":50,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":70.82,"death_cost":15.77,"rehab_cost":133.96,"net_premium":220.55,"treatment_share":0.321106,"death_share":0.071503,"rehab_share":0.607391},{"sex":"M","sex_cn":"男性","age":51,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":78.1,"death_cost":17.36,"rehab_cost":107.04,"net_premium":202.5,"treatment_share":0.385679,"death_share":0.085728,"rehab_share":0.528593},{"sex":"M","sex_cn":"男性","age":51,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":78.1,"death_cost":17.36,"rehab_cost":147.68,"net_premium":243.14,"treatment_share":0.321214,"death_share":0.071399,"rehab_share":0.607387},{"sex":"M","sex_cn":"男性","age":52,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":85.64,"death_cost":19.05,"rehab_cost":118.51,"net_premium":223.2,"treatment_share":0.383692,"death_share":0.085349,"rehab_share":0.530959},{"sex":"M","sex_cn":"男性","age":52,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":85.64,"death_cost":19.05,"rehab_cost":161.48,"net_premium":266.17,"treatment_share":0.321749,"death_share":0.071571,"rehab_share":0.60668},{"sex":"M","sex_cn":"男性","age":53,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":93.45,"death_cost":20.82,"rehab_cost":130.11,"net_premium":244.38,"treatment_share":0.382396,"death_share":0.085195,"rehab_share":0.532409},{"sex":"M","sex_cn":"男性","age":53,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":93.45,"death_cost":20.82,"rehab_cost":175.04,"net_premium":289.31,"treatment_share":0.32301,"death_share":0.071964,"rehab_share":0.605026},{"sex":"M","sex_cn":"男性","age":54,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":101.59,"death_cost":22.68,"rehab_cost":141.62,"net_premium":265.89,"treatment_share":0.382075,"death_share":0.085298,"rehab_share":0.532626},{"sex":"M","sex_cn":"男性","age":54,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":101.59,"death_cost":22.68,"rehab_cost":188.08,"net_premium":312.35,"treatment_share":0.325244,"death_share":0.072611,"rehab_share":0.602145},{"sex":"M","sex_cn":"男性","age":55,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":110.14,"death_cost":24.65,"rehab_cost":152.77,"net_premium":287.56,"treatment_share":0.383016,"death_share":0.085721,"rehab_share":0.531263},{"sex":"M","sex_cn":"男性","age":55,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":110.14,"death_cost":24.65,"rehab_cost":200.23,"net_premium":335.02,"treatment_share":0.328756,"death_share":0.073578,"rehab_share":0.597666},{"sex":"M","sex_cn":"男性","age":56,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":119.18,"death_cost":26.74,"rehab_cost":163.3,"net_premium":309.22,"treatment_share":0.385421,"death_share":0.086476,"rehab_share":0.528103},{"sex":"M","sex_cn":"男性","age":56,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":119.18,"death_cost":26.74,"rehab_cost":211.2,"net_premium":357.12,"treatment_share":0.333725,"death_share":0.074877,"rehab_share":0.591398},{"sex":"M","sex_cn":"男性","age":57,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":128.77,"death_cost":29,"rehab_cost":172.95,"net_premium":330.72,"treatment_share":0.389363,"death_share":0.087687,"rehab_share":0.52295},{"sex":"M","sex_cn":"男性","age":57,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":128.77,"death_cost":29,"rehab_cost":220.69,"net_premium":378.46,"treatment_share":0.340247,"death_share":0.076626,"rehab_share":0.583126},{"sex":"M","sex_cn":"男性","age":58,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":138.87,"death_cost":31.49,"rehab_cost":181.46,"net_premium":351.82,"treatment_share":0.394719,"death_share":0.089506,"rehab_share":0.515775},{"sex":"M","sex_cn":"男性","age":58,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":138.87,"death_cost":31.49,"rehab_cost":228.44,"net_premium":398.8,"treatment_share":0.34822,"death_share":0.078962,"rehab_share":0.572818},{"sex":"M","sex_cn":"男性","age":59,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":149.36,"death_cost":34.26,"rehab_cost":188.61,"net_premium":372.23,"treatment_share":0.401257,"death_share":0.09204,"rehab_share":0.506703},{"sex":"M","sex_cn":"男性","age":59,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":149.36,"death_cost":34.26,"rehab_cost":234.23,"net_premium":417.85,"treatment_share":0.357449,"death_share":0.081991,"rehab_share":0.56056},{"sex":"M","sex_cn":"男性","age":60,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":160.04,"death_cost":37.41,"rehab_cost":194.17,"net_premium":391.62,"treatment_share":0.408661,"death_share":0.095526,"rehab_share":0.495812},{"sex":"M","sex_cn":"男性","age":60,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":160.04,"death_cost":37.41,"rehab_cost":237.88,"net_premium":435.33,"treatment_share":0.367629,"death_share":0.085935,"rehab_share":0.546436},{"sex":"M","sex_cn":"男性","age":61,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":170.64,"death_cost":41.03,"rehab_cost":197.96,"net_premium":409.63,"treatment_share":0.416571,"death_share":0.100164,"rehab_share":0.483265},{"sex":"M","sex_cn":"男性","age":61,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":170.64,"death_cost":41.03,"rehab_cost":239.25,"net_premium":450.92,"treatment_share":0.378426,"death_share":0.090992,"rehab_share":0.530582},{"sex":"M","sex_cn":"男性","age":62,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":180.9,"death_cost":45.23,"rehab_cost":199.85,"net_premium":425.98,"treatment_share":0.424668,"death_share":0.106179,"rehab_share":0.469153},{"sex":"M","sex_cn":"男性","age":62,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":180.9,"death_cost":45.23,"rehab_cost":238.3,"net_premium":464.43,"treatment_share":0.38951,"death_share":0.097388,"rehab_share":0.513102},{"sex":"M","sex_cn":"男性","age":63,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":190.62,"death_cost":50.12,"rehab_cost":199.73,"net_premium":440.47,"treatment_share":0.432765,"death_share":0.113788,"rehab_share":0.453447},{"sex":"M","sex_cn":"男性","age":63,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":190.62,"death_cost":50.12,"rehab_cost":234.99,"net_premium":475.73,"treatment_share":0.400689,"death_share":0.105354,"rehab_share":0.493957},{"sex":"M","sex_cn":"男性","age":64,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":199.71,"death_cost":55.84,"rehab_cost":197.58,"net_premium":453.13,"treatment_share":0.440734,"death_share":0.123232,"rehab_share":0.436034},{"sex":"M","sex_cn":"男性","age":64,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":199.71,"death_cost":55.84,"rehab_cost":229.41,"net_premium":484.96,"treatment_share":0.411807,"death_share":0.115144,"rehab_share":0.473049},{"sex":"M","sex_cn":"男性","age":65,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":207.95,"death_cost":62.5,"rehab_cost":193.46,"net_premium":463.91,"treatment_share":0.448255,"death_share":0.134724,"rehab_share":0.417021},{"sex":"M","sex_cn":"男性","age":65,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":207.95,"death_cost":62.5,"rehab_cost":221.73,"net_premium":492.18,"treatment_share":0.422508,"death_share":0.126986,"rehab_share":0.450506},{"sex":"M","sex_cn":"男性","age":66,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":216.2,"death_cost":70.21,"rehab_cost":187.51,"net_premium":473.92,"treatment_share":0.456195,"death_share":0.148147,"rehab_share":0.395657},{"sex":"M","sex_cn":"男性","age":66,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":216.2,"death_cost":70.21,"rehab_cost":212.19,"net_premium":498.6,"treatment_share":0.433614,"death_share":0.140814,"rehab_share":0.425572},{"sex":"M","sex_cn":"男性","age":67,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":225.19,"death_cost":79.08,"rehab_cost":179.98,"net_premium":484.25,"treatment_share":0.465028,"death_share":0.163304,"rehab_share":0.371668},{"sex":"M","sex_cn":"男性","age":67,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":225.19,"death_cost":79.08,"rehab_cost":201.15,"net_premium":505.42,"treatment_share":0.44555,"death_share":0.156464,"rehab_share":0.397986},{"sex":"M","sex_cn":"男性","age":68,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":235.41,"death_cost":89.19,"rehab_cost":171.19,"net_premium":495.79,"treatment_share":0.474818,"death_share":0.179895,"rehab_share":0.345287},{"sex":"M","sex_cn":"男性","age":68,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":235.41,"death_cost":89.19,"rehab_cost":189.03,"net_premium":513.63,"treatment_share":0.458326,"death_share":0.173646,"rehab_share":0.368028},{"sex":"M","sex_cn":"男性","age":69,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":247.19,"death_cost":100.63,"rehab_cost":161.54,"net_premium":509.36,"treatment_share":0.485295,"death_share":0.197562,"rehab_share":0.317143},{"sex":"M","sex_cn":"男性","age":69,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":247.19,"death_cost":100.63,"rehab_cost":176.3,"net_premium":524.12,"treatment_share":0.471629,"death_share":0.191998,"rehab_share":0.336373},{"sex":"M","sex_cn":"男性","age":70,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":260.69,"death_cost":113.48,"rehab_cost":151.41,"net_premium":525.58,"treatment_share":0.496004,"death_share":0.215914,"rehab_share":0.288082},{"sex":"M","sex_cn":"男性","age":70,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":260.69,"death_cost":113.48,"rehab_cost":163.39,"net_premium":537.56,"treatment_share":0.484951,"death_share":0.211102,"rehab_share":0.303947},{"sex":"M","sex_cn":"男性","age":71,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":275.92,"death_cost":127.83,"rehab_cost":141.18,"net_premium":544.93,"treatment_share":0.50634,"death_share":0.234581,"rehab_share":0.259079},{"sex":"M","sex_cn":"男性","age":71,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":275.92,"death_cost":127.83,"rehab_cost":150.71,"net_premium":554.46,"treatment_share":0.497637,"death_share":0.230549,"rehab_share":0.271814},{"sex":"M","sex_cn":"男性","age":72,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":292.79,"death_cost":143.79,"rehab_cost":131.16,"net_premium":567.74,"treatment_share":0.515711,"death_share":0.253267,"rehab_share":0.231021},{"sex":"M","sex_cn":"男性","age":72,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":292.79,"death_cost":143.79,"rehab_cost":138.56,"net_premium":575.14,"treatment_share":0.509076,"death_share":0.250009,"rehab_share":0.240915},{"sex":"M","sex_cn":"男性","age":73,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":311.07,"death_cost":161.49,"rehab_cost":121.58,"net_premium":594.14,"treatment_share":0.523563,"death_share":0.271805,"rehab_share":0.204632},{"sex":"M","sex_cn":"男性","age":73,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":311.07,"death_cost":161.49,"rehab_cost":127.18,"net_premium":599.74,"treatment_share":0.518675,"death_share":0.269267,"rehab_share":0.212059},{"sex":"M","sex_cn":"男性","age":74,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":330.51,"death_cost":181.06,"rehab_cost":112.55,"net_premium":624.12,"treatment_share":0.529562,"death_share":0.290104,"rehab_share":0.180334},{"sex":"M","sex_cn":"男性","age":74,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":330.51,"death_cost":181.06,"rehab_cost":116.64,"net_premium":628.21,"treatment_share":0.526114,"death_share":0.288216,"rehab_share":0.18567},{"sex":"M","sex_cn":"男性","age":75,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":350.88,"death_cost":202.67,"rehab_cost":104.1,"net_premium":657.65,"treatment_share":0.533536,"death_share":0.308173,"rehab_share":0.158291},{"sex":"M","sex_cn":"男性","age":75,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":350.88,"death_cost":202.67,"rehab_cost":106.93,"net_premium":660.48,"treatment_share":0.53125,"death_share":0.306853,"rehab_share":0.161897},{"sex":"M","sex_cn":"男性","age":76,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":372.06,"death_cost":226.45,"rehab_cost":96.2,"net_premium":694.71,"treatment_share":0.535562,"death_share":0.325963,"rehab_share":0.138475},{"sex":"M","sex_cn":"男性","age":76,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":372.06,"death_cost":226.45,"rehab_cost":98,"net_premium":696.51,"treatment_share":0.534178,"death_share":0.325121,"rehab_share":0.140701},{"sex":"M","sex_cn":"男性","age":77,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":394.14,"death_cost":252.54,"rehab_cost":88.78,"net_premium":735.46,"treatment_share":0.535909,"death_share":0.343377,"rehab_share":0.120714},{"sex":"M","sex_cn":"男性","age":77,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":394.14,"death_cost":252.54,"rehab_cost":89.74,"net_premium":736.42,"treatment_share":0.535211,"death_share":0.342929,"rehab_share":0.12186},{"sex":"M","sex_cn":"男性","age":78,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":417.18,"death_cost":281.03,"rehab_cost":81.75,"net_premium":779.96,"treatment_share":0.534874,"death_share":0.360313,"rehab_share":0.104813},{"sex":"M","sex_cn":"男性","age":78,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":417.18,"death_cost":281.03,"rehab_cost":82.04,"net_premium":780.25,"treatment_share":0.534675,"death_share":0.360179,"rehab_share":0.105146},{"sex":"M","sex_cn":"男性","age":79,"plan_id":"basic_10y","plan_name":"标准康复版","treatment_cost":441.19,"death_cost":312.02,"rehab_cost":75.06,"net_premium":828.27,"treatment_share":0.532664,"death_share":0.376713,"rehab_share":0.090623},{"sex":"M","sex_cn":"男性","age":79,"plan_id":"long_reassessment","plan_name":"长期康复版","treatment_cost":441.19,"death_cost":312.02,"rehab_cost":74.82,"net_premium":828.03,"treatment_share":0.532819,"death_share":0.376822,"rehab_share":0.090359}];
+
+    const colors = {
+      "治疗责任": "#60a5fa",
+      "身故责任": "#fb7185",
+      "康复责任": "#34d399"
+    };
+
+    const planDescriptions = {
+      "长期": "保险方案说明：长期康复版的治疗责任与身故责任与标准康复版相同，康复责任取消10年的赔付上限，赔付上不封顶。若从严重后遗症康复则停止赔付。",
+      "标准": "保险方案说明：标准康复版覆盖治疗、身故责任，康复责任设置 10 年赔付，每年5万元，50万元封顶。"
+    };
+
+    const sexSelect = document.getElementById("sexSelect");
+    const ageRange = document.getElementById("ageRange");
+    const ageValue = document.getElementById("ageValue");
+    const planOptions = document.getElementById("planOptions");
+
+    const fmtYuan = (x, digits = 1) => {
+      const value = Number(x || 0);
+      return "¥" + value.toLocaleString("zh-CN", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    };
+
+    const fmtPct = (x) => {
+      return (Number(x || 0) * 100).toFixed(1) + "%";
+    };
+
+    function uniqueValues(arr) {
+      return Array.from(new Set(arr));
+    }
+
+    function getAgeGroup(age) {
+      age = Number(age);
+      if (age <= 44) return "基础风险积累期";
+      if (age <= 59) return "风险快速上升期";
+      if (age <= 69) return "中高龄续保压力期";
+      return "高龄续保高成本期";
+    }
+
+    function getAgeProfileText(age) {
+      age = Number(age);
+      if (age <= 44) {
+        return "当前年龄段净保费相对较低，适合较早配置基础脑中风康复保障，用较低成本覆盖未来急性治疗和严重后遗症风险。";
+      }
+      if (age <= 59) {
+        return "当前年龄段脑中风相关风险开始明显上升，治疗责任和康复责任对净保费的影响逐步增强。";
+      }
+      if (age <= 69) {
+        return "当前年龄段已进入续保风险较高区间，治疗责任和康复责任对净保费的贡献均较明显。";
+      }
+      return "当前年龄段净保费处于较高水平，保障重点应放在住院医疗补充、康复续赔和家庭照护资源安排上。";
+    }
+
+    function getDominantResponsibility(row) {
+      const values = [
+        { name: "治疗责任", value: Number(row.treatment_cost) },
+        { name: "身故责任", value: Number(row.death_cost) },
+        { name: "康复责任", value: Number(row.rehab_cost) }
+      ];
+      values.sort((a, b) => b.value - a.value);
+      return values[0].name;
+    }
+
+    function getDominantProfileTitle(dominant) {
+      if (dominant === "治疗责任") return "急性治疗费用驱动型";
+      if (dominant === "身故责任") return "急性期身故风险关注型";
+      if (dominant === "康复责任") return "长期康复风险突出型";
+      return "综合责任均衡型";
+    }
+
+    function getDominantProfileText(dominant) {
+      if (dominant === "治疗责任") {
+        return "当前净保费主要来自治疗责任，说明急性住院发生率和 180 天内医疗费用是主要成本来源。";
+      }
+      if (dominant === "身故责任") {
+        return "当前净保费中身故责任占比较高，说明急性期死亡风险对该年龄段成本影响更明显。";
+      }
+      if (dominant === "康复责任") {
+        return "当前净保费主要来自康复责任，说明严重后遗症后的持续给付风险是保障设计中的重点。";
+      }
+      return "当前净保费由多项责任共同驱动，治疗、身故和康复责任均需要纳入保障配置考虑。";
+    }
+
+    function getPlanDescription(planName) {
+      if (planName.includes("长期")) {
+        return planDescriptions["长期"];
+      }
+      return planDescriptions["标准"];
+    }
+
+    function getPlanText(planName) {
+      if (planName.includes("长期")) {
+        return "长期康复版适合关注严重后遗症后长期康复支出的人群。该方案在年度复评基础上，对仍符合严重后遗症状态的被保险人持续提供康复给付。";
+      }
+      return "标准康复版适合希望控制保费、优先覆盖基础治疗责任和 10 年内康复给付的人群。";
+    }
+
+    function getAdviceText(age, dominant, planName) {
+      age = Number(age);
+
+      let ageAdvice = "";
+      if (age <= 44) {
+        ageAdvice = "当前年龄段适合较早建立脑中风专项保障，若预算有限，可优先选择标准康复版。";
+      } else if (age <= 59) {
+        ageAdvice = "当前年龄段风险进入上升阶段，建议在预算允许时比较标准康复版和长期康复版的保障差异。";
+      } else if (age <= 69) {
+        ageAdvice = "当前年龄段建议优先关注续保稳定性、康复责任给付持续性，以及已有医疗险之间的衔接。";
+      } else {
+        ageAdvice = "当前年龄段建议重点关注家庭照护资源、长期康复现金流和已有医疗保障的互补安排。";
+      }
+
+      let responsibilityAdvice = "";
+      if (dominant === "治疗责任") {
+        responsibilityAdvice = "责任结构显示治疗费用占比较高，建议搭配百万医疗险或住院医疗险，增强急性住院费用覆盖。";
+      } else if (dominant === "身故责任") {
+        responsibilityAdvice = "责任结构显示身故风险影响较明显。若被保险人仍承担家庭经济责任，可搭配定期寿险或家庭收入保障类产品。";
+      } else if (dominant === "康复责任") {
+        responsibilityAdvice = "责任结构显示康复责任占比较高，建议重点关注长期护理、康复服务和家庭照护资金安排。";
+      } else {
+        responsibilityAdvice = "责任结构较为均衡，建议结合已有医疗险、重疾险和家庭保障缺口综合配置。";
+      }
+
+      const planAdvice = planName.includes("长期")
+        ? "当前选择的长期康复版更适合关注严重后遗症后持续康复保障的人群。"
+        : "当前选择的标准康复版更偏向基础保障和保费控制。若更关注长期失能后的持续支出压力，可进一步比较长期康复版。";
+
+      return ageAdvice + " " + responsibilityAdvice + " " + planAdvice;
+    }
+
+    function getCurrentRow() {
+      const sex = sexSelect.value;
+      const age = Number(ageRange.value);
+      const activePlan = document.querySelector(".plan-option.active");
+      const planName = activePlan ? activePlan.dataset.planName : "";
+
+      return premiumData.find(row =>
+        row.sex_cn === sex &&
+        Number(row.age) === age &&
+        row.plan_name === planName
+      );
+    }
+
+    function getPlanDeltaText(row) {
+      const samePerson = premiumData.filter(d =>
+        d.sex_cn === row.sex_cn &&
+        Number(d.age) === Number(row.age)
+      );
+
+      const baseRow = samePerson.find(d => d.plan_name.includes("标准"));
+      const longRow = samePerson.find(d => d.plan_name.includes("长期"));
+
+      if (!baseRow || !longRow) return "";
+
+      const diffValue = Number(longRow.net_premium) - Number(baseRow.net_premium);
+      const diffRate = diffValue / Number(baseRow.net_premium);
+
+      if (row.plan_name.includes("长期")) {
+        return "较标准康复版：" +
+          (diffValue >= 0 ? "+" : "") + fmtYuan(diffValue, 1) +
+          " / 年，" +
+          (diffRate >= 0 ? "+" : "") + fmtPct(diffRate);
+      }
+
+      return "升级长期康复版预计增加：" +
+        fmtYuan(diffValue, 1) +
+        " / 年，" +
+        fmtPct(diffRate);
+    }
+
+    function polarToCartesian(cx, cy, r, angle) {
+      const angleRad = (angle - 90) * Math.PI / 180.0;
+      return {
+        x: cx + r * Math.cos(angleRad),
+        y: cy + r * Math.sin(angleRad)
+      };
+    }
+
+    function describeSlice(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+
+      return [
+        "M", cx, cy,
+        "L", start.x, start.y,
+        "A", r, r, 0, largeArcFlag, 0, end.x, end.y,
+        "Z"
+      ].join(" ");
+    }
+
+    function drawPie(row) {
+      const svg = document.getElementById("pieSvg");
+      const legend = document.getElementById("legend");
+
+      const data = [
+        { name: "治疗责任", value: Number(row.treatment_cost) },
+        { name: "身故责任", value: Number(row.death_cost) },
+        { name: "康复责任", value: Number(row.rehab_cost) }
+      ];
+
+      const total = data.reduce((sum, d) => sum + d.value, 0);
+      let currentAngle = 0;
+
+      svg.innerHTML = "";
+      legend.innerHTML = "";
+
+      const cx = 210;
+      const cy = 175;
+      const r = 115;
+
+      data.forEach((d) => {
+        const share = d.value / total;
+        const startAngle = currentAngle;
+        const endAngle = currentAngle + share * 360;
+        const midAngle = (startAngle + endAngle) / 2;
+        currentAngle = endAngle;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", describeSlice(cx, cy, r, startAngle, endAngle));
+        path.setAttribute("fill", colors[d.name]);
+        path.setAttribute("stroke", "white");
+        path.setAttribute("stroke-width", "2");
+        svg.appendChild(path);
+
+        const labelPoint = polarToCartesian(cx, cy, r * 0.68, midAngle);
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", labelPoint.x);
+        text.setAttribute("y", labelPoint.y);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("dominant-baseline", "middle");
+        text.setAttribute("class", "slice-label");
+
+        const line1 = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        line1.setAttribute("x", labelPoint.x);
+        line1.setAttribute("dy", "-0.75em");
+        line1.textContent = d.name;
+
+        const line2 = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        line2.setAttribute("x", labelPoint.x);
+        line2.setAttribute("dy", "1.25em");
+        line2.textContent = fmtYuan(d.value, 1);
+
+        const line3 = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        line3.setAttribute("x", labelPoint.x);
+        line3.setAttribute("dy", "1.25em");
+        line3.textContent = fmtPct(share);
+
+        text.appendChild(line1);
+        text.appendChild(line2);
+        text.appendChild(line3);
+        svg.appendChild(text);
+
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `
+          <div class="legend-left">
+            <span class="legend-dot" style="background:${colors[d.name]}"></span>
+            <span>${d.name}</span>
+          </div>
+          <div class="legend-right">${fmtYuan(d.value, 1)} ｜ ${fmtPct(share)}</div>
+        `;
+        legend.appendChild(item);
+      });
+    }
+
+    function renderPlans() {
+      const currentSex = sexSelect.value;
+      const currentAge = Number(ageRange.value);
+
+      const plans = uniqueValues(
+        premiumData
+          .filter(row => row.sex_cn === currentSex && Number(row.age) === currentAge)
+          .map(row => row.plan_name)
+      );
+
+      const currentActive = document.querySelector(".plan-option.active");
+      const currentPlan = currentActive ? currentActive.dataset.planName : null;
+
+      planOptions.innerHTML = "";
+
+      plans.forEach((planName, idx) => {
+        const div = document.createElement("div");
+        div.className = "plan-option";
+        div.dataset.planName = planName;
+
+        if ((currentPlan && currentPlan === planName) || (!currentPlan && idx === 0)) {
+          div.classList.add("active");
+        }
+
+        const desc = planName.includes("长期")
+        ? "复评后符合条件持续给付"
+        : "康复责任最长赔付 10 年";
+
+        div.innerHTML = `
+        <div class="plan-name">${planName}</div>
+        <div class="plan-desc">${desc}</div>
+       `;
+
+        div.addEventListener("click", () => {
+          document.querySelectorAll(".plan-option").forEach(x => x.classList.remove("active"));
+          div.classList.add("active");
+          updatePage();
+        });
+
+        planOptions.appendChild(div);
+      });
+    }
+
+    function updatePage() {
+      ageValue.textContent = ageRange.value + "岁";
+
+      if (document.querySelectorAll(".plan-option").length === 0) {
+        renderPlans();
+      }
+
+      let row = getCurrentRow();
+
+      if (!row) {
+        renderPlans();
+        row = getCurrentRow();
+      }
+
+      if (!row) return;
+
+      const ageGroup = getAgeGroup(row.age);
+      const dominant = getDominantResponsibility(row);
+      const profileTitle = ageGroup + "：" + getDominantProfileTitle(dominant);
+
+      document.getElementById("premiumValue").textContent = fmtYuan(row.net_premium, 1);
+
+      document.getElementById("tagWrap").innerHTML = `
+        <span class="tag">${row.sex_cn}，${row.age}岁</span>
+        <span class="tag">${row.plan_name}</span>
+        <span class="tag">${ageGroup}</span>
+      `;
+
+      document.getElementById("deltaText").textContent = getPlanDeltaText(row);
+
+      document.getElementById("planBrief").innerHTML = getPlanDescription(row.plan_name);
+
+      drawPie(row);
+
+      document.getElementById("profileCard").innerHTML = `
+        <div class="profile-title">${profileTitle}</div>
+        <div class="section-label">年龄阶段</div>
+        <div class="profile-text">${getAgeProfileText(row.age)}</div>
+        <div class="section-label">责任结构</div>
+        <div class="profile-text">${getDominantProfileText(dominant)}</div>
+        <div class="section-label">方案理解</div>
+        <div class="profile-text">${getPlanText(row.plan_name)}</div>
+      `;
+
+      document.getElementById("adviceText").textContent = getAdviceText(
+        row.age,
+        dominant,
+        row.plan_name
+      );
+    }
+
+    function init() {
+      const sexes = uniqueValues(premiumData.map(row => row.sex_cn));
+      sexSelect.innerHTML = sexes
+        .map(sex => `<option value="${sex}">${sex}</option>`)
+        .join("");
+
+      if (sexes.includes("男性")) {
+        sexSelect.value = "男性";
+      }
+
+      const ages = premiumData.map(row => Number(row.age));
+      ageRange.min = Math.min(...ages);
+      ageRange.max = Math.max(...ages);
+      ageRange.value = ages.includes(45) ? 45 : Math.min(...ages);
+      ageValue.textContent = ageRange.value + "岁";
+
+      renderPlans();
+
+      sexSelect.addEventListener("change", () => {
+        renderPlans();
+        updatePage();
+      });
+
+      ageRange.addEventListener("input", () => {
+        renderPlans();
+        updatePage();
+      });
+
+      updatePage();
+    }
+
+    init();
+  </script>
+</body>
+</html>
